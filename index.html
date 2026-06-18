@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apotek Samawa - Terbesar & Terlengkap di Pringsewu</title>
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome 6 CDN for modern icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom Style Sheet (Design System & Custom Themes) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ========================================== -->
+    <!-- STICKY NAVBAR                              -->
+    <!-- ========================================== -->
+    <header class="sticky-navbar">
+        <div class="container py-2.5">
+            <div class="d-flex align-items-center justify-content-between gap-3">
+
+                <!-- Brand Logo -->
+                <a href="index.html" class="brand-logo text-decoration-none">
+                    <i class="fa-solid fa-house-chimney-medical fs-3"></i>
+                    <span>Apotek</span><span>Samawa</span>
+                </a>
+
+                <!-- Desktop Search Bar (Hidden on Mobile) -->
+                <div class="search-container d-none d-lg-block">
+                    <form onsubmit="handleSearch(event)">
+                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                        <input type="text" id="desktop-search" class="form-control search-input"
+                            placeholder="Cari obat, vitamin, suplemen, atau merek obat...">
+                    </form>
+                </div>
+
+                <!-- Right Side Actions (Cart & Auth Button) -->
+                <div class="d-flex align-items-center gap-3">
+                    <!-- Cart Button with Badge -->
+                    <button class="btn cart-icon-btn border-0" data-bs-toggle="modal" data-bs-target="#cartModal">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span class="cart-badge" id="cart-counter-badge">0</span>
+                    </button>
+
+                    <!-- Login / Signup Button -->
+                    <a href="auth.html" class="btn btn-primary d-none d-md-inline-flex">
+                        <i class="fa-solid fa-user-circle"></i> Masuk / Daftar
+                    </a>
+                    <!-- Mobile Auth Icon Link -->
+                    <a href="auth.html" class="btn btn-primary btn-sm d-md-none rounded-circle p-2"
+                        style="width: 38px; height: 38px;">
+                        <i class="fa-solid fa-user-circle"></i>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Mobile Search Bar (Only Visible on Screen <= 991px, easy to reach) -->
+        <div class="mobile-search-row d-block d-lg-none">
+            <div class="container">
+                <div class="position-relative">
+                    <form onsubmit="handleSearch(event)">
+                        <i class="fa-solid fa-magnifying-glass search-icon" style="left: 1rem;"></i>
+                        <input type="text" id="mobile-search" class="form-control search-input w-100 py-2"
+                            placeholder="Cari obat..."
+                            style="border-radius: var(--border-radius-md); padding-left: 2.5rem;">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ========================================== -->
+    <!-- HERO PROMO CAROUSEL                        -->
+    <!-- ========================================== -->
+    <section class="container mt-4">
+        <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+            <!-- Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+                <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="1"
+                    aria-label="Slide 2"></button>
+                <button type="button" data-bs-target="#promoCarousel" data-bs-slide-to="2"
+                    aria-label="Slide 3"></button>
+            </div>
+
+            <!-- Items -->
+            <div class="carousel-inner">
+                <!-- Slide 1 -->
+                <div class="carousel-item active"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&q=80&w=1200');">
+                    <div class="carousel-overlay">
+                        <div class="carousel-caption-custom text-start animate-fade-in">
+                            <span class="badge bg-warning text-dark mb-2 px-3 py-2 fw-semibold rounded-pill">PROMO BULAN
+                                INI</span>
+                            <h2 class="display-5 fw-bold">Utamakan Kesehatan Anda</h2>
+                            <p class="fs-5">Apotek terbesar dan terlengkap di Pringsewu. Menyediakan segala kebutuhan
+                                medis Anda dengan pelayanan prima dan produk 100% original.</p>
+                            <a href="#produk-section" class="btn btn-accent"><i class="fa-solid fa-bag-shopping"></i>
+                                Belanja Sekarang</a>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 2 -->
+                <div class="carousel-item"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=1200');">
+                    <div class="carousel-overlay">
+                        <div class="carousel-caption-custom text-start">
+                            <span class="badge bg-danger mb-2 px-3 py-2 fw-semibold rounded-pill">RESEP DOKTER</span>
+                            <h2>Tebus Resep Dokter Lebih Praktis</h2>
+                            <p>Cukup foto resep dokter Anda, unggah di aplikasi kami, dan apoteker kami akan menyiapkan
+                                obat serta mengantarkannya langsung.</p>
+                            <button class="btn btn-accent" data-bs-toggle="modal" data-bs-target="#prescriptionModal"><i
+                                    class="fa-solid fa-file-prescription"></i> Unggah Resep</button>
+                        </div>
+                    </div>
+                </div>
+                <!-- Slide 3 -->
+                <div class="carousel-item"
+                    style="background-image: linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.2)), url('https://images.unsplash.com/photo-1584017911766-d451b3d0e843?auto=format&fit=crop&q=80&w=1200');">
+                    <div class="carousel-overlay">
+                        <div class="carousel-caption-custom text-start">
+                            <span class="badge bg-info text-dark mb-2 px-3 py-2 fw-semibold rounded-pill">BEBAS
+                                ONGKIR</span>
+                            <h2>Gratis Ongkir ke Seluruh Kota</h2>
+                            <p>Belanja obat bebas atau resep dokter minimal Rp 150.000 dan dapatkan gratis ongkir instan
+                                maksimal 1 jam sampai.</p>
+                            <a href="#produk-section" class="btn btn-accent"><i class="fa-solid fa-truck"></i> Lihat
+                                Produk</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Controls -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+                <i class="fa-solid fa-chevron-left fs-5"></i>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+                <i class="fa-solid fa-chevron-right fs-5"></i>
+            </button>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- KATEGORI OBAT CEPAT                        -->
+    <!-- ========================================== -->
+    <section class="container mt-5">
+        <div class="d-flex align-items-center justify-content-between mb-4 animate-up">
+            <h4 class="fw-bold mb-0"><i class="fa-solid fa-cubes text-primary me-2"></i>Kategori Cepat</h4>
+            <a href="#" class="text-decoration-none fw-semibold small">Lihat Semua Kategori <i
+                    class="fa-solid fa-chevron-right ms-1"></i></a>
+        </div>
+
+        <div class="row row-cols-2 row-cols-md-4 g-3 animate-up animate-delay-1">
+            <!-- Kategori Obat Bebas -->
+            <div class="col">
+                <div class="category-item" onclick="filterByCategory('Obat Bebas')">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-pills text-success"></i>
+                    </div>
+                    <h6 class="category-name">Obat Bebas</h6>
+                </div>
+            </div>
+            <!-- Kategori Obat Keras -->
+            <div class="col">
+                <div class="category-item" onclick="filterByCategory('Obat Keras')">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-capsules text-danger"></i>
+                    </div>
+                    <h6 class="category-name">Obat Keras (Resep)</h6>
+                </div>
+            </div>
+            <!-- Kategori Alat Kesehatan -->
+            <div class="col">
+                <div class="category-item" onclick="filterByCategory('Alat Kesehatan')">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-stethoscope text-primary"></i>
+                    </div>
+                    <h6 class="category-name">Alat Kesehatan</h6>
+                </div>
+            </div>
+            <!-- Kategori Obat Lainnya -->
+            <div class="col">
+                <div class="category-item" onclick="filterByCategory('Obat Lainnya')">
+                    <div class="category-icon">
+                        <i class="fa-solid fa-prescription-bottle-medical text-warning"></i>
+                    </div>
+                    <h6 class="category-name">Obat-Obatan Lainnya</h6>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- UNGGAH RESEP DOKTER BANNER                 -->
+    <!-- ========================================== -->
+    <section class="container mt-5">
+        <div class="prescription-card">
+            <div class="row align-items-center">
+                <div class="col-md-8 prescription-content">
+                    <span class="badge bg-warning text-dark px-3 py-1.5 fw-semibold rounded-pill mb-3">LAYANAN
+                        APOTEKER</span>
+                    <h3 class="prescription-title">Punya Resep dari Dokter Anda?</h3>
+                    <p class="prescription-desc">Jangan khawatir tentang obat racikan atau obat resep yang sulit dicari.
+                        Unggah foto resep Anda, dan tim apoteker profesional kami akan memprosesnya langsung.</p>
+                </div>
+                <div class="col-md-4 text-start text-md-end prescription-action">
+                    <button class="btn btn-accent btn-lg px-4" data-bs-toggle="modal"
+                        data-bs-target="#prescriptionModal">
+                        <i class="fa-solid fa-file-prescription"></i> Kirim Resep Dokter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- GRID PRODUK OBAT                           -->
+    <!-- ========================================== -->
+    <section class="container mt-5 mb-5" id="produk-section">
+        <div class="row align-items-end mb-4 g-3">
+            <div class="col-md-6">
+                <h4 class="fw-bold mb-1" id="product-grid-title"><i
+                        class="fa-solid fa-capsules text-primary me-2"></i>Rekomendasi Produk Obat</h4>
+                <p class="text-muted small mb-0">Temukan obat kebutuhan Anda dengan harga terbaik dan terjamin asli.</p>
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex flex-wrap justify-content-md-end align-items-center gap-2">
+                    <div class="input-group input-group-sm" style="width: auto;">
+                        <span class="input-group-text bg-white border-end-0">Rp</span>
+                        <input type="number" id="filter-min-price" class="form-control border-start-0" placeholder="Min"
+                            style="max-width: 90px;">
+                    </div>
+                    <div class="input-group input-group-sm" style="width: auto;">
+                        <span class="input-group-text bg-white border-end-0">Rp</span>
+                        <input type="number" id="filter-max-price" class="form-control border-start-0" placeholder="Max"
+                            style="max-width: 90px;">
+                    </div>
+                    <button class="btn btn-sm btn-primary" onclick="handlePriceFilter()">
+                        <i class="fa-solid fa-filter"></i> Filter Harga
+                    </button>
+                    <button class="btn btn-outline-primary btn-sm d-none" id="btn-reset-filter"
+                        onclick="resetProductFilter()">
+                        <i class="fa-solid fa-rotate-left"></i> Tampilkan Semua
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid list of products -->
+        <div class="row row-cols-2 row-cols-md-3 row-cols-lg-4 g-4" id="products-grid-container">
+
+            <!-- Dinamis dimuat dari localStorage oleh js/main.js -->
+
+        </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODAL DETAIL PRODUK                        -->
+    <!-- ========================================== -->
+    <div class="modal fade" id="productDetailModal" tabindex="-1" aria-labelledby="productDetailModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="productDetailModalLabel">Detail Produk</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body modal-body-custom animate-fade-in">
+                    <div class="row g-4">
+                        <div class="col-md-5 text-center">
+                            <div class="p-3 bg-light rounded-3 d-flex align-items-center justify-content-center"
+                                style="height: 320px;">
+                                <img src="" id="detail-product-img" class="img-fluid"
+                                    style="max-height: 100%; object-fit: contain;" alt="Gambar Produk">
+                                <i id="detail-product-icon" class="fa-solid fa-pills d-none"
+                                    style="font-size: 8rem; color: var(--color-primary);"></i>
+                            </div>
+                        </div>
+                        <div class="col-md-7">
+                            <span class="badge bg-primary-light text-primary mb-2"
+                                id="detail-product-category">Kategori</span>
+                            <h3 class="fw-bold mb-1" id="detail-product-name">Nama Produk</h3>
+                            <p class="text-muted small mb-3">Distributor: <span id="detail-product-supplier">-</span>
+                            </p>
+
+                            <!-- Tab Navigation -->
+                            <ul class="nav nav-tabs border-0 mb-3" id="productDetailTabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active border-0 fw-semibold px-0 me-4" id="desc-tab"
+                                        data-bs-toggle="tab" data-bs-target="#desc-tab-pane" type="button" role="tab"
+                                        aria-controls="desc-tab-pane" aria-selected="true"
+                                        style="background:none;">Deskripsi</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link border-0 fw-semibold px-0" id="reviews-tab"
+                                        data-bs-toggle="tab" data-bs-target="#reviews-tab-pane" type="button" role="tab"
+                                        aria-controls="reviews-tab-pane" aria-selected="false"
+                                        style="background:none;">Ulasan (0)</button>
+                                </li>
+                            </ul>
+
+                            <!-- Tab Content -->
+                            <div class="tab-content" id="productDetailTabContent">
+                                <div class="tab-pane fade show active" id="desc-tab-pane" role="tabpanel"
+                                    aria-labelledby="desc-tab" tabindex="0">
+                                    <div class="mb-4">
+                                        <h6 class="fw-bold text-dark"><i
+                                                class="fa-solid fa-circle-info me-2 text-primary"></i>Deskripsi &
+                                            Kegunaan:</h6>
+                                        <p class="text-muted" id="detail-product-desc" style="line-height: 1.6;">
+                                            Deskripsi produk akan muncul di sini...</p>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="reviews-tab-pane" role="tabpanel"
+                                    aria-labelledby="reviews-tab" tabindex="0">
+                                    <div id="detail-product-reviews" class="mb-4"
+                                        style="max-height: 200px; overflow-y: auto;">
+                                        <!-- Ulasan akan dimuat di sini -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex align-items-center justify-content-between border-top pt-3 mt-auto">
+                                <h4 class="fw-bold text-primary mb-0" id="detail-product-price">Rp 0</h4>
+                                <div id="detail-product-action"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL UNGGAH RESEP DOKTER                  -->
+    <!-- ========================================== -->
+    <div class="modal fade" id="prescriptionModal" tabindex="-1" aria-labelledby="prescriptionModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="prescriptionModalLabel">
+                        <i class="fa-solid fa-file-prescription text-primary me-2"></i> Unggah Resep Dokter
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="prescription-upload-form" onsubmit="handlePrescriptionSubmit(event)">
+                    <div class="modal-body modal-body-custom">
+                        <p class="text-muted small">Silakan unggah foto resep dokter Anda. Tim apoteker kami akan
+                            membaca resep, menghitung biaya, dan menghubungi Anda via WhatsApp/Telepon untuk konfirmasi.
+                        </p>
+
+                        <!-- Drag & Drop Upload Zone -->
+                        <div class="drag-drop-area mb-3" id="presc-drag-drop-zone">
+                            <i class="fa-solid fa-cloud-arrow-up drag-drop-icon"></i>
+                            <div class="drag-drop-text">Tarik & Lepas Foto Resep di sini</div>
+                            <div class="drag-drop-subtext">Atau klik untuk memilih file dari galeri (Format: JPG, PNG,
+                                PDF maks. 5MB)</div>
+                            <input type="file" id="presc-file-input" class="drag-drop-input"
+                                accept="image/*,application/pdf" onchange="previewPrescriptionFile(this)">
+                        </div>
+
+                        <!-- Image Preview Container -->
+                        <div class="image-preview-container" id="presc-image-preview">
+                            <span class="image-preview-remove" onclick="removePrescriptionFile()"><i
+                                    class="fa-solid fa-xmark"></i></span>
+                            <img src="" alt="Preview Resep" class="image-preview-img" id="presc-preview-img">
+                        </div>
+
+                        <!-- Input WhatsApp Customer -->
+                        <div class="form-group-custom mt-3">
+                            <label class="form-label-custom" for="presc-phone">Nomor WhatsApp Aktif</label>
+                            <div class="position-relative">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-brands fa-whatsapp fs-5"></i>
+                                </span>
+                                <input type="tel" id="presc-phone" class="form-control-custom ps-5"
+                                    placeholder="Contoh: 081234567890" required>
+                            </div>
+                            <small class="form-text text-muted" style="font-size: 0.75rem;">*Tim apoteker akan mengirim
+                                rincian harga obat racikan ke nomor ini.</small>
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-footer-custom">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-accent"><i class="fa-solid fa-paper-plane"></i> Kirim Resep
+                            Sekarang</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL KERANJANG BELANJA (CART)             -->
+    <!-- ========================================== -->
+    <div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom">
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="cartModalLabel">
+                        <i class="fa-solid fa-cart-shopping text-primary me-2"></i> Keranjang Belanja Anda
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body modal-body-custom">
+                    <!-- Dynamic Cart Items Container -->
+                    <div id="cart-items-container">
+                        <!-- Keranjang kosong default -->
+                        <div class="text-center py-5 text-muted" id="cart-empty-state">
+                            <i class="fa-solid fa-basket-shopping fs-1 mb-3 opacity-30"></i>
+                            <p class="mb-0">Keranjang Anda masih kosong.</p>
+                            <small>Silakan tambahkan produk rekomendasi kami.</small>
+                        </div>
+
+                        <!-- List Item (Dihasilkan oleh JS) -->
+                        <div class="d-none" id="cart-list">
+                            <ul class="list-group list-group-flush" id="cart-item-list"></ul>
+
+                            <hr class="my-3">
+
+                            <!-- Total Ringkasan -->
+                            <div class="d-flex justify-content-between align-items-center fw-bold fs-5">
+                                <span>Total Pembayaran:</span>
+                                <span class="text-primary" id="cart-total-price">Rp 0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-footer modal-footer-custom">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">Kembali Belanja</button>
+                    <button type="button" class="btn btn-primary" id="btn-checkout" onclick="checkoutCart()" disabled>
+                        <i class="fa-solid fa-cash-register"></i> Lanjut Checkout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FOOTER UTAMA                               -->
+    <!-- ========================================== -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row g-4">
+                <!-- Tentang -->
+                <div class="col-lg-4 col-md-6">
+                    <a href="index.html" class="brand-logo text-white mb-3">
+                        <i class="fa-solid fa-house-chimney-medical fs-3 text-white"></i>
+                        <span class="text-white">Apotek</span><span>Samawa</span>
+                    </a>
+                    <p class="small text-white-50">Apotek Samawa adalah apotek terbesar dan terlengkap di Pringsewu
+                        yang melayani pemesanan obat bebas, suplemen kesehatan, hingga resep dokter dengan proses cepat,
+                        terpercaya, dan 100% original.</p>
+                    <div class="social-icons mt-3">
+                        <a href="#" class="social-icon-btn"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon-btn"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="social-icon-btn"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-icon-btn"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <!-- Menu Cepat -->
+                <div class="col-lg-2 col-md-6 col-6">
+                    <h5>Menu Cepat</h5>
+                    <ul class="footer-links">
+                        <li><a href="#produk-section">Daftar Obat</a></li>
+                        <li><a href="#" data-bs-toggle="modal" data-bs-target="#prescriptionModal">Kirim Resep</a></li>
+                        <li><a href="auth.html">Registrasi Member</a></li>
+                        <li><a href="admin.html">Portal Admin</a></li>
+                    </ul>
+                </div>
+
+                <!-- Bantuan & Kebijakan -->
+                <div class="col-lg-3 col-md-6 col-6">
+                    <h5>Bantuan & Syarat</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Pemesanan</a></li>
+                        <li><a href="#">Ketentuan Pengiriman</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak Layanan -->
+                <div class="col-lg-3 col-md-6">
+                    <h5>Kontak Kami</h5>
+                    <ul class="footer-links text-white-50 small">
+                        <li class="d-flex align-items-start gap-2">
+                            <i class="fa-solid fa-location-dot mt-1 text-primary"></i>
+                            <span>Jl. Kesehatan Raya No. 24, Jakarta Pusat, DKI Jakarta 10110</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-primary fs-5"></i>
+                            <span>+62 812-3456-7890 (Customer Care)</span>
+                        </li>
+                        <li class="d-flex align-items-center gap-2">
+                            <i class="fa-solid fa-envelope text-primary"></i>
+                            <span>support@apoteksamawa.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Bottom Footer Copyright -->
+            <div class="footer-bottom text-center text-white-50">
+                <p class="mb-0">&copy; 2026 Apotek MedikaKlik. Hak Cipta Dilindungi Undang-Undang. Terinspirasi dari
+                    K24Klik.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Database Engine -->
+    <script src="js/db.js"></script>
+
+    <!-- Custom Main Page Script -->
+    <script src="js/main.js"></script>
+</body>
+
+</html>

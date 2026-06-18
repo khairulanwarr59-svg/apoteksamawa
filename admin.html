@@ -1,0 +1,934 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Manajemen - Apotek Samawa Pringsewu</title>
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome 6 CDN for modern icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom Style Sheet (Design System & Custom Themes) -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        /* Floating Action Button (FAB) Style */
+        .fab-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1050;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fab-btn:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2) !important;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- CONTAINER UTAMA LAYOUT ADMIN -->
+    <div class="admin-layout">
+
+        <!-- ========================================== -->
+        <!-- SIDEBAR NAVIGASI (KIRI)                    -->
+        <!-- ========================================== -->
+        <aside class="admin-sidebar" id="adminSidebar">
+            <!-- Sidebar Header -->
+            <div class="admin-sidebar-header d-flex align-items-center justify-content-between">
+                <a href="index.html" class="brand-logo text-white text-decoration-none">
+                    <i class="fa-solid fa-house-chimney-medical fs-4 text-white"></i>
+                    <span class="text-white">Apotek</span><span
+                        style="color: var(--color-accent) !important;">Samawa</span>
+                </a>
+                <button class="btn btn-dark btn-sm d-lg-none text-white border-0" onclick="toggleSidebar()"><i
+                        class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <!-- Sidebar Menu (Setiap tombol memiliki aksi onclick) -->
+            <ul class="admin-sidebar-menu">
+                <li>
+                    <a href="javascript:void(0)" class="admin-menu-link active"
+                        onclick="switchAdminSection('dashboard', this)">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Ringkasan Dashboard</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" class="admin-menu-link"
+                        onclick="switchAdminSection('transactions', this)">
+                        <i class="fa-solid fa-cash-register"></i>
+                        <span>Transaksi Penjualan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" class="admin-menu-link" onclick="switchAdminSection('history', this)">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Riwayat Penjualan</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" class="admin-menu-link"
+                        onclick="switchAdminSection('inventory', this)">
+                        <i class="fa-solid fa-boxes-stacked"></i>
+                        <span>Produk Barang</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" class="admin-menu-link"
+                        onclick="switchAdminSection('prescriptions', this)">
+                        <i class="fa-solid fa-receipt"></i>
+                        <span>Pesanan Resep</span>
+                        <span class="badge bg-danger rounded-pill ms-auto" id="admin-presc-badge"
+                            style="font-size: 0.7rem;">0</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" class="admin-menu-link"
+                        onclick="switchAdminSection('suppliers', this)">
+                        <i class="fa-solid fa-truck-ramp-box"></i>
+                        <span>Supplier & Distributor</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="javascript:void(0)" class="admin-menu-link" onclick="switchAdminSection('settings', this)">
+                        <i class="fa-solid fa-gears"></i>
+                        <span>Pengaturan Apotek</span>
+                    </a>
+                </li>
+
+                <li class="mt-auto">
+                    <hr class="text-white opacity-20">
+                    <a href="javascript:void(0)" class="admin-menu-link text-danger" onclick="logoutAdmin()">
+                        <i class="fa-solid fa-power-off text-danger"></i>
+                        <span>Keluar Portal</span>
+                    </a>
+                </li>
+            </ul>
+        </aside>
+
+        <!-- ========================================== -->
+        <!-- AREA KONTEN UTAMA (KANAN)                  -->
+        <!-- ========================================== -->
+        <main class="admin-content">
+
+            <!-- TOPBAR NAVBAR -->
+            <header class="admin-navbar">
+                <div class="d-flex align-items-center gap-3">
+                    <button class="btn btn-outline-secondary btn-sm d-lg-none" onclick="toggleSidebar()">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <h5 class="fw-bold mb-0" id="admin-page-title">Ringkasan Dashboard</h5>
+                </div>
+
+                <!-- Admin Profile Panel -->
+                <div class="d-flex align-items-center gap-3">
+                    <div class="text-end d-none d-md-block">
+                        <h6 class="mb-0 fw-semibold text-dark">Admin Samawa</h6>
+                        <small class="text-muted">Apoteker Utama</small>
+                    </div>
+                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center fw-bold"
+                        style="width: 42px; height: 42px; font-size: 1.1rem;">
+                        RA
+                    </div>
+                </div>
+            </header>
+
+            <!-- MAIN CONTENT BODY (Terbagi menjadi section-section terpisah) -->
+            <section class="admin-main-body">
+
+                <!-- ========================================== -->
+                <!-- SECTION 1: RINGKASAN DASHBOARD             -->
+                <!-- ========================================== -->
+                <div id="section-dashboard" class="admin-section">
+                    <h4 class="fw-bold mb-3 animate-fade-in">Selamat Datang di Portal Apotek Samawa</h4>
+                    <p class="text-muted small animate-fade-in">Berikut adalah ringkasan kinerja penjualan apotek dan
+                        statistik
+                        transaksi terbaru.</p>
+
+                    <!-- Sales widgets -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div>
+                                    <h4 class="stat-val text-success" id="dashboard-revenue">Rp 0</h4>
+                                    <p class="stat-title">Omzet Hari Ini</p>
+                                </div>
+                                <div class="stat-icon stat-icon-primary">
+                                    <i class="fa-solid fa-money-bill-trend-up"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div>
+                                    <h4 class="stat-val" id="dashboard-transactions">0</h4>
+                                    <p class="stat-title">Transaksi Sukses</p>
+                                </div>
+                                <div class="stat-icon stat-icon-secondary">
+                                    <i class="fa-solid fa-cart-check"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div>
+                                    <h4 class="stat-val text-warning" id="dashboard-pending-presc">0</h4>
+                                    <p class="stat-title">Resep Tertunda</p>
+                                </div>
+                                <div class="stat-icon stat-icon-accent"
+                                    style="background-color: var(--color-warning-light); color: var(--color-warning);">
+                                    <i class="fa-solid fa-hourglass-half"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="stat-card">
+                                <div>
+                                    <h4 class="stat-val text-danger" id="dashboard-low-stock">0</h4>
+                                    <p class="stat-title">Obat Kritis / Habis</p>
+                                </div>
+                                <div class="stat-icon stat-icon-accent"
+                                    style="background-color: var(--color-danger-light); color: var(--color-danger);">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Visual performance charts simulation -->
+                    <div class="row g-4 mb-4">
+                        <div class="col-lg-8">
+                            <div class="card p-4 border-0 shadow-sm h-100">
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-chart-line text-primary me-2"></i>Grafik
+                                    Penjualan Mingguan (Rupiah)</h6>
+                                <div class="d-flex flex-column justify-content-between" style="height: 250px;">
+                                    <div class="d-flex align-items-end justify-content-between h-75 border-bottom pb-2">
+                                        <div class="bg-primary bg-opacity-20 rounded-top text-center"
+                                            style="width: 12%; height: 40%;" title="Senin: Rp 1.2M">
+                                            <span class="small d-block text-muted"
+                                                style="margin-top: -20px; font-size:0.7rem;">1.2jt</span>
+                                        </div>
+                                        <div class="bg-primary bg-opacity-40 rounded-top text-center"
+                                            style="width: 12%; height: 55%;" title="Selasa: Rp 1.6M">
+                                            <span class="small d-block text-muted"
+                                                style="margin-top: -20px; font-size:0.7rem;">1.6jt</span>
+                                        </div>
+                                        <div class="bg-primary bg-opacity-30 rounded-top text-center"
+                                            style="width: 12%; height: 45%;" title="Rabu: Rp 1.4M">
+                                            <span class="small d-block text-muted"
+                                                style="margin-top: -20px; font-size:0.7rem;">1.4jt</span>
+                                        </div>
+                                        <div class="bg-primary bg-opacity-70 rounded-top text-center"
+                                            style="width: 12%; height: 75%;" title="Kamis: Rp 2.1M">
+                                            <span class="small d-block text-muted"
+                                                style="margin-top: -20px; font-size:0.7rem;">2.1jt</span>
+                                        </div>
+                                        <div class="bg-primary rounded-top text-center" style="width: 12%; height: 95%;"
+                                            title="Jumat: Rp 2.45M">
+                                            <span class="small d-block text-muted fw-bold text-primary"
+                                                style="margin-top: -20px; font-size:0.7rem;">2.4jt</span>
+                                        </div>
+                                        <div class="bg-secondary bg-opacity-50 rounded-top text-center"
+                                            style="width: 12%; height: 80%;" title="Sabtu: Rp 2.0M">
+                                            <span class="small d-block text-muted"
+                                                style="margin-top: -20px; font-size:0.7rem;">2.0jt</span>
+                                        </div>
+                                        <div class="bg-secondary bg-opacity-30 rounded-top text-center"
+                                            style="width: 12%; height: 35%;" title="Minggu: Rp 1.0M">
+                                            <span class="small d-block text-muted"
+                                                style="margin-top: -20px; font-size:0.7rem;">1.0jt</span>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex justify-content-between text-muted pt-2"
+                                        style="font-size: 0.75rem;">
+                                        <span style="width: 12%; text-align: center;">Sen</span>
+                                        <span style="width: 12%; text-align: center;">Sel</span>
+                                        <span style="width: 12%; text-align: center;">Rab</span>
+                                        <span style="width: 12%; text-align: center;">Kam</span>
+                                        <span style="width: 12%; text-align: center;">Jum</span>
+                                        <span style="width: 12%; text-align: center;">Sab</span>
+                                        <span style="width: 12%; text-align: center;">Min</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-4">
+                            <div class="card p-4 border-0 shadow-sm h-100">
+                                <h6 class="fw-bold mb-3"><i
+                                        class="fa-solid fa-heart-pulse text-danger me-2"></i>Komposisi Kategori Terlaris
+                                </h6>
+                                <div class="d-flex flex-column gap-3 mt-2">
+                                    <div>
+                                        <div class="d-flex justify-content-between mb-1" style="font-size:0.8rem;">
+                                            <span>Obat Bebas (Flu/Batuk)</span>
+                                            <span class="fw-bold">45%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-success" role="progressbar" style="width: 45%"
+                                                aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="d-flex justify-content-between mb-1" style="font-size:0.8rem;">
+                                            <span>Resep Dokter</span>
+                                            <span class="fw-bold">30%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-danger" role="progressbar" style="width: 30%"
+                                                aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="d-flex justify-content-between mb-1" style="font-size:0.8rem;">
+                                            <span>Vitamin & Suplemen</span>
+                                            <span class="fw-bold">15%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-primary" role="progressbar" style="width: 15%"
+                                                aria-valuenow="15" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="d-flex justify-content-between mb-1" style="font-size:0.8rem;">
+                                            <span>Herbal</span>
+                                            <span class="fw-bold">10%</span>
+                                        </div>
+                                        <div class="progress" style="height: 8px;">
+                                            <div class="progress-bar bg-warning" role="progressbar" style="width: 10%"
+                                                aria-valuenow="10" aria-valuemin="0" aria-valuemax="100"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Recent Activities logs -->
+                    <div class="card p-4 border-0 shadow-sm">
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-clock-rotate-left text-muted me-2"></i>Log
+                            Aktivitas Operasional Terakhir</h6>
+                        <ul class="list-group list-group-flush" style="font-size: 0.85rem;">
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center py-2 px-0 bg-transparent border-bottom">
+                                <div><i class="fa-solid fa-circle-info text-primary me-2"></i>Apoteker <strong>Rina
+                                        Anwar</strong> memperbarui stok obat <strong>Paracetamol 500mg</strong> (+50
+                                    pcs)</div>
+                                <span class="text-muted small">5 menit lalu</span>
+                            </li>
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center py-2 px-0 bg-transparent border-bottom">
+                                <div><i class="fa-solid fa-file-prescription text-danger me-2"></i>Pelanggan baru
+                                    mengirim <strong>Unggahan Resep Dokter</strong> (Hubungi via WA)</div>
+                                <span class="text-muted small">15 menit lalu</span>
+                            </li>
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center py-2 px-0 bg-transparent border-bottom">
+                                <div><i class="fa-solid fa-truck-fast text-success me-2"></i>Penerimaan suplai obat dari
+                                    supplier <strong>PT Bernofarm</strong> berhasil dicatat</div>
+                                <span class="text-muted small">1 jam lalu</span>
+                            </li>
+                            <li
+                                class="list-group-item d-flex justify-content-between align-items-center py-2 px-0 bg-transparent">
+                                <div><i class="fa-solid fa-user-plus text-secondary me-2"></i>Pelanggan baru dengan
+                                    nomor <strong>0853-9112-4545</strong> berhasil terdaftar</div>
+                                <span class="text-muted small">2 jam lalu</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SECTION 2: INVENTARIS CRUD (DEFAULT VIEW)  -->
+                <!-- ========================================== -->
+                <div id="section-inventory" class="admin-section d-none">
+
+                    <!-- Stats summary inside Inventory (More Compact) -->
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4 col-sm-6">
+                            <div class="stat-card">
+                                <div>
+                                    <h5 class="stat-val mb-0" id="stat-total-items">0</h5>
+                                    <p class="stat-title">Total Jenis Obat</p>
+                                </div>
+                                <div class="stat-icon stat-icon-primary">
+                                    <i class="fa-solid fa-prescription-bottle-medical"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-6">
+                            <div class="stat-card">
+                                <div>
+                                    <h5 class="stat-val mb-0" id="stat-total-suppliers">0</h5>
+                                    <p class="stat-title">Supplier Aktif</p>
+                                </div>
+                                <div class="stat-icon stat-icon-secondary">
+                                    <i class="fa-solid fa-truck-field"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4 col-sm-12">
+                            <div class="stat-card">
+                                <div>
+                                    <h5 class="stat-val mb-0 text-danger" id="stat-low-stock">0</h5>
+                                    <p class="stat-title">Stok Menipis / Habis</p>
+                                </div>
+                                <div class="stat-icon stat-icon-accent"
+                                    style="background-color: var(--color-danger-light); color: var(--color-danger);">
+                                    <i class="fa-solid fa-triangle-exclamation"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Search and CRUD actions bar -->
+                    <div class="card p-3 border-0 shadow-sm mb-4">
+                        <div
+                            class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 mb-3">
+
+                            <!-- Filter & Search Container -->
+                            <div class="d-flex flex-column flex-sm-row gap-2 w-100" style="max-width: 480px;">
+                                <!-- Category Filter -->
+                                <select id="admin-filter-category"
+                                    class="form-select form-select-sm form-control-custom" style="max-width: 160px;"
+                                    onchange="handleAdminSearch()">
+                                    <option value="">Semua Kategori</option>
+                                    <option value="Obat Bebas">Obat Bebas</option>
+                                    <option value="Obat Keras">Obat Keras</option>
+                                    <option value="Alat Kesehatan">Alat Kesehatan</option>
+                                    <option value="Obat Lainnya">Obat Lainnya</option>
+                                </select>
+
+                                <!-- Search input inside Table -->
+                                <div class="position-relative flex-grow-1">
+                                    <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                        <i class="fa-solid fa-magnifying-glass"></i>
+                                    </span>
+                                    <input type="text" id="admin-search-input"
+                                        class="form-control-custom form-control-sm ps-5" placeholder="Cari barang..."
+                                        oninput="handleAdminSearch()">
+                                </div>
+                            </div>
+
+                            <!-- Actions button -->
+                            <div class="d-flex flex-wrap gap-2">
+                                <button class="btn btn-sm btn-primary" onclick="openAddModal()">
+                                    <i class="fa-solid fa-plus"></i> Tambah Barang Baru
+                                </button>
+                                <button class="btn btn-sm btn-outline-success" onclick="exportToExcel()">
+                                    <i class="fa-solid fa-file-excel"></i> Export
+                                </button>
+                                <button class="btn btn-sm btn-outline-danger d-none" id="btn-bulk-delete"
+                                    onclick="deleteSelectedProducts()">
+                                    <i class="fa-solid fa-trash-can"></i> Hapus Terpilih (<span
+                                        id="selected-count">0</span>)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- PRODUCTS SUMMARY TABLE -->
+                        <div class="table-responsive table-responsive-custom">
+                            <table class="table table-custom table-sm text-nowrap" id="admin-product-table"
+                                style="font-size: 0.85rem;">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th style="width: 40px;">
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="check-all-products"
+                                                    onclick="toggleAllCheckboxes(this)">
+                                            </div>
+                                        </th>
+                                        <th>No</th>
+                                        <th>Kode Barang</th>
+                                        <th>Nama Barang / Produk</th>
+                                        <th>Kategori Barang</th>
+                                        <th>Supplier / Asal Barang</th>
+                                        <th>Tgl Kadaluarsa</th>
+                                        <th>Stok</th>
+                                        <th class="text-end">Harga Beli</th>
+                                        <th class="text-end">Harga Jual</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-table-body">
+                                    <!-- Terisi otomatis oleh js/admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SECTION 6: TRANSAKSI PENJUALAN (KASIR)     -->
+                <!-- ========================================== -->
+                <div id="section-transactions" class="admin-section d-none">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Point of Sale (Kasir)</h4>
+                            <p class="text-muted small mb-0">Catat penjualan obat langsung dan potong stok inventaris
+                                secara otomatis.</p>
+                        </div>
+                    </div>
+
+                    <div class="row g-4">
+                        <!-- Panel Input Barang -->
+                        <div class="col-lg-4">
+                            <div class="card p-4 border-0 shadow-sm">
+                                <h6 class="fw-bold mb-3"><i class="fa-solid fa-cart-plus text-primary me-2"></i>Tambah
+                                    Item</h6>
+                                <div class="form-group-custom">
+                                    <label class="form-label-custom"><i class="fa-solid fa-barcode me-1"></i> Scan
+                                        Barcode</label>
+                                    <input type="text" id="trans-barcode-input" class="form-control-custom"
+                                        placeholder="Scan kode di sini..." onkeypress="handleBarcodeKeypress(event)">
+                                </div>
+                                <div class="form-group-custom">
+                                    <label class="form-label-custom">Ketik Nama / Kode Obat</label>
+                                    <input type="text" id="trans-product-input" class="form-control-custom"
+                                        list="product-list" placeholder="Cari nama atau kode obat...">
+                                    <datalist id="product-list"></datalist>
+                                </div>
+                                <div class="form-group-custom">
+                                    <label class="form-label-custom">Jumlah (Qty)</label>
+                                    <input type="number" id="trans-qty" class="form-control-custom" value="1" min="1">
+                                </div>
+                                <button class="btn btn-primary w-100 mt-2" onclick="addTransactionItem()">
+                                    <i class="fa-solid fa-plus"></i> Tambah ke Daftar
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Panel Keranjang Transaksi -->
+                        <div class="col-lg-8">
+                            <div class="card p-4 border-0 shadow-sm h-100">
+                                <h6 class="fw-bold mb-3"><i
+                                        class="fa-solid fa-list-check text-secondary me-2"></i>Rincian Penjualan</h6>
+                                <div class="table-responsive mb-3">
+                                    <table class="table table-custom">
+                                        <thead>
+                                            <tr>
+                                                <th>Nama Produk</th>
+                                                <th class="text-center">Qty</th>
+                                                <th class="text-end">Harga</th>
+                                                <th class="text-end">Subtotal</th>
+                                                <th class="text-center">Aksi</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="trans-cart-body"></tbody>
+                                    </table>
+                                </div>
+                                <div class="d-flex justify-content-between align-items-center mt-auto pt-3 border-top">
+                                    <div class="fs-5 fw-bold text-dark">Total: <span class="text-primary"
+                                            id="trans-total">Rp 0</span></div>
+                                    <button class="btn btn-success px-4 py-2 fw-bold" onclick="finishTransaction()">
+                                        <i class="fa-solid fa-check-double"></i> PROSES TRANSAKSI
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SECTION 3: DAFTAR PESANAN RESEP (LIVE INCOMING) -->
+                <!-- ========================================== -->
+                <div id="section-prescriptions" class="admin-section d-none">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1">Pesanan Resep Dokter</h4>
+                            <p class="text-muted small mb-0">Review file resep yang diunggah pelanggan dari halaman
+                                utama dan hubungi via WhatsApp.</p>
+                        </div>
+                    </div>
+
+                    <div class="card p-4 border-0 shadow-sm">
+                        <div class="table-responsive table-responsive-custom">
+                            <table class="table table-custom text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Tanggal Unggah</th>
+                                        <th>WhatsApp Customer</th>
+                                        <th class="text-center">File Resep</th>
+                                        <th>Status Review</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-presc-table-body">
+                                    <!-- Terisi otomatis oleh js/admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SECTION 4: DAFTAR SUPPLIER                 -->
+                <!-- ========================================== -->
+                <div id="section-suppliers" class="admin-section d-none">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div>
+                            <h4 class="fw-bold mb-1">Daftar Supplier & Pabrik Farmasi</h4>
+                            <p class="text-muted small mb-0">Daftar distributor resmi penyedia suplai obat Apotek
+                                MedikaKlik.</p>
+                        </div>
+                        <button class="btn btn-primary btn-sm"
+                            onclick="alert('Fitur menambah distributor baru siap dikembangkan!')">
+                            <i class="fa-solid fa-plus"></i> Tambah Supplier
+                        </button>
+                    </div>
+
+                    <div class="card p-4 border-0 shadow-sm">
+                        <div class="table-responsive table-responsive-custom">
+                            <table class="table table-custom text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Nama Distributor / Supplier</th>
+                                        <th>Jumlah Produk</th>
+                                        <th>Status</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-supplier-table-body">
+                                    <!-- Terisi otomatis oleh js/admin.js -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SECTION 7: RIWAYAT TRANSAKSI               -->
+                <!-- ========================================== -->
+                <div id="section-history" class="admin-section d-none">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <div>
+                            <h4 class="fw-bold mb-1">Riwayat Transaksi Penjualan</h4>
+                            <p class="text-muted small mb-0">Daftar seluruh transaksi yang telah diproses melalui Point
+                                of Sale (POS).</p>
+                        </div>
+                    </div>
+                    <div class="card p-4 border-0 shadow-sm">
+                        <div class="table-responsive">
+                            <table class="table table-custom text-nowrap">
+                                <thead>
+                                    <tr>
+                                        <th>No</th>
+                                        <th>Tanggal & Waktu</th>
+                                        <th>Rincian Produk</th>
+                                        <th class="text-end">Total Bayar</th>
+                                        <th class="text-center">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-history-table-body"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ========================================== -->
+                <!-- SECTION 5: PENGATURAN APOTEK               -->
+                <!-- ========================================== -->
+                <div id="section-settings" class="admin-section d-none">
+                    <h4 class="fw-bold mb-3">Pengaturan Sistem Apotek</h4>
+                    <p class="text-muted small">Kelola informasi publik apotek online, hotline WhatsApp, dan batas bebas
+                        biaya ongkos kirim.</p>
+
+                    <div class="card p-4 border-0 shadow-sm" style="max-width: 650px;">
+                        <form
+                            onsubmit="event.preventDefault(); alert('Pengaturan apotek berhasil disimpan secara lokal!');">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        <label class="form-label-custom">Nama Apotek</label>
+                                        <input type="text" class="form-control-custom" value="Apotek Samawa Utama"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        <label class="form-label-custom">Nomor Registrasi SIA</label>
+                                        <input type="text" class="form-control-custom" value="SIA/503/0091-DPMPTSP/2026"
+                                            required readonly>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        <label class="form-label-custom">WhatsApp Hotline</label>
+                                        <input type="tel" class="form-control-custom" value="+62 812-3456-7890"
+                                            required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group-custom">
+                                        <label class="form-label-custom">Batas Bebas Ongkir (Rp)</label>
+                                        <input type="number" class="form-control-custom" value="150000" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="form-group-custom">
+                                        <label class="form-label-custom">Alamat Apotek Fisik</label>
+                                        <textarea class="form-control-custom" rows="2"
+                                            required>Jl. Kesehatan Raya No. 24, Jakarta Pusat, DKI Jakarta 10110</textarea>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-check form-switch mt-2">
+                                        <input class="form-check-input" type="checkbox" role="switch" id="switch-open"
+                                            checked>
+                                        <label class="form-check-label fw-medium text-dark" for="switch-open">Apotek
+                                            Buka 24 Jam Buka Otomatis</label>
+                                    </div>
+                                </div>
+                                <div class="col-12 mt-3">
+                                    <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i>
+                                        Simpan Pengaturan</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL FORM TAMBAH & EDIT OBAT              -->
+    <!-- ========================================== -->
+    <div class="modal fade" id="productFormModal" tabindex="-1" aria-labelledby="productFormModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content modal-content-custom">
+
+                <div class="modal-header modal-header-custom">
+                    <h5 class="modal-title fw-bold" id="productFormModalLabel">
+                        <span id="form-action-title">Tambah</span> Barang Baru
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <form id="admin-product-form" onsubmit="handleProductFormSubmit(event)">
+                    <!-- ID Tersembunyi untuk proses Edit -->
+                    <input type="hidden" id="form-product-index">
+
+                    <div class="modal-body modal-body-custom">
+                        <div class="row g-3">
+
+                            <!-- Kode Barang (Automated / Manual Input) -->
+                            <div class="col-md-6">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-kode">Kode Barang</label>
+                                    <div class="input-group">
+                                        <input type="text" id="form-kode" class="form-control-custom"
+                                            placeholder="Contoh: APC-001" required>
+                                        <button type="button" class="btn btn-outline-secondary"
+                                            onclick="generateRandomCode()"
+                                            style="border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;">
+                                            <i class="fa-solid fa-arrows-rotate" title="Generate Otomatis"></i> Auto
+                                        </button>
+                                    </div>
+                                    <small class="form-text text-muted" style="font-size: 0.72rem;">*Biarkan auto untuk
+                                        menghasilkan kode berurutan otomatis.</small>
+                                </div>
+                            </div>
+
+                            <!-- Nama Barang -->
+                            <div class="col-md-6">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-nama">Nama Barang</label>
+                                    <input type="text" id="form-nama" class="form-control-custom"
+                                        placeholder="Nama paten produk / dosis" required>
+                                </div>
+                            </div>
+
+                            <!-- Kategori Barang -->
+                            <div class="col-md-6">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-kategori">Kategori Barang</label>
+                                    <select id="form-kategori" class="form-control-custom form-select" required
+                                        style="-webkit-appearance: listbox;">
+                                        <option value="" disabled selected>Pilih Kategori...</option>
+                                        <option value="Obat Bebas">Obat Bebas</option>
+                                        <option value="Obat Keras">Obat Keras</option>
+                                        <option value="Alat Kesehatan">Alat Kesehatan</option>
+                                        <option value="Obat Lainnya">Obat Lainnya</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Asal Barang / Supplier -->
+                            <div class="col-md-6">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-supplier">Asal Barang (Supplier)</label>
+                                    <input type="text" id="form-supplier" class="form-control-custom"
+                                        placeholder="Distributor/Supplier Farmasi" required>
+                                </div>
+                            </div>
+
+                            <!-- Harga Beli -->
+                            <div class="col-md-3">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-harga-beli">Harga Beli (Rp)</label>
+                                    <input type="number" id="form-harga-beli" class="form-control-custom"
+                                        placeholder="Rp beli" required min="1">
+                                </div>
+                            </div>
+
+                            <!-- Harga Jual -->
+                            <div class="col-md-3">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-harga-jual">Harga Jual (Rp)</label>
+                                    <input type="number" id="form-harga-jual" class="form-control-custom"
+                                        placeholder="Rp jual" required min="1">
+                                </div>
+                            </div>
+
+                            <!-- Stok -->
+                            <div class="col-md-3">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-stok">Jumlah Stok</label>
+                                    <input type="number" id="form-stok" class="form-control-custom" placeholder="Qty"
+                                        required min="0">
+                                </div>
+                            </div>
+
+                            <!-- Tanggal Kadaluarsa -->
+                            <div class="col-md-3">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-exp-date">Tgl Kadaluarsa</label>
+                                    <input type="date" id="form-exp-date" class="form-control-custom" required>
+                                </div>
+                            </div>
+
+                            <!-- Deskripsi / Kegunaan Produk -->
+                            <div class="col-12">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom" for="form-deskripsi">Deskripsi & Kegunaan
+                                        Produk</label>
+                                    <textarea id="form-deskripsi" class="form-control-custom" rows="2"
+                                        placeholder="Jelaskan fungsi, dosis, atau kegunaan obat ini..."
+                                        required></textarea>
+                                </div>
+                            </div>
+
+                            <!-- Upload Gambar (Drag & Drop Area) -->
+                            <div class="col-12">
+                                <div class="form-group-custom mb-0">
+                                    <label class="form-label-custom">Gambar Obat</label>
+
+                                    <!-- Drag and drop container -->
+                                    <div class="drag-drop-area" id="admin-drag-drop-zone">
+                                        <i class="fa-solid fa-file-image drag-drop-icon"></i>
+                                        <div class="drag-drop-text">Tarik & Lepas Gambar Obat di sini</div>
+                                        <div class="drag-drop-subtext">Atau klik untuk memilih file dari komputer
+                                            (Format: JPG, PNG maks. 2MB)</div>
+                                        <input type="file" id="form-file-input" class="drag-drop-input" accept="image/*"
+                                            onchange="previewAdminProductImage(this)">
+                                    </div>
+
+                                    <!-- Preview block -->
+                                    <div class="image-preview-container" id="admin-image-preview">
+                                        <span class="image-preview-remove" onclick="removeAdminProductImage()"><i
+                                                class="fa-solid fa-xmark"></i></span>
+                                        <img src="" alt="Preview Produk" class="image-preview-img"
+                                            id="admin-preview-img">
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="modal-footer modal-footer-custom">
+                        <button type="button" class="btn btn-light" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-save"></i> Simpan
+                            Data</button>
+                    </div>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MODAL KONFIRMASI HAPUS (DYNAMIC)           -->
+    <!-- ========================================== -->
+    <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content modal-content-custom border-danger border-top-0 shadow-lg">
+                <div class="modal-body modal-body-custom text-center py-5">
+                    <div class="mb-4">
+                        <i class="fa-solid fa-triangle-exclamation text-danger" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-2">Konfirmasi Hapus</h4>
+                    <p class="text-muted mb-4" id="delete-confirm-message">Apakah Anda yakin ingin menghapus data ini
+                        secara permanen?</p>
+                    <div class="d-flex justify-content-center gap-2">
+                        <button type="button" class="btn btn-light px-4" data-bs-dismiss="modal">Batal</button>
+                        <button type="button" class="btn btn-danger px-4" id="btn-confirm-delete-execute">
+                            <i class="fa-solid fa-trash-can me-1"></i> Ya, Hapus Sekarang
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- FLOATING ACTION BUTTON (FAB)               -->
+    <!-- ========================================== -->
+    <button class="btn btn-primary rounded-circle shadow-lg fab-btn d-none" id="fab-add-product"
+        onclick="openAddModal()" title="Tambah Barang Baru">
+        <i class="fa-solid fa-plus fs-4"></i>
+    </button>
+
+    <!-- ========================================== -->
+    <!-- TOAST NOTIFICATION (AUTO ALERT)            -->
+    <!-- ========================================== -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1060;">
+        <div id="newPrescriptionToast" class="toast hide border-0 shadow-lg" role="alert" aria-live="assertive"
+            aria-atomic="true">
+            <div class="toast-header bg-primary text-white border-0">
+                <i class="fa-solid fa-file-prescription me-2"></i>
+                <strong class="me-auto">Resep Baru Masuk!</strong>
+                <small>Baru saja</small>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"
+                    onclick="bootstrap.Toast.getOrCreateInstance(document.getElementById('newPrescriptionToast')).hide()"></button>
+            </div>
+            <div class="toast-body bg-white py-3">
+                Seorang pelanggan baru saja mengunggah resep dokter. Segera cek dan hubungi via WhatsApp.
+                <div class="mt-2 pt-2 border-top">
+                    <button type="button" class="btn btn-primary btn-sm"
+                        onclick="switchAdminSection('prescriptions', document.querySelector('[onclick*=\'prescriptions\']'))">Lihat
+                        Pesanan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Database Engine -->
+    <script src="js/db.js"></script>
+
+    <!-- Custom Admin Script -->
+    <script src="js/admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otentikasi - Apotek Samawa</title>
+
+    <!-- Bootstrap 5 CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- FontAwesome 6 CDN for modern icons (eye, lock, user, health icons) -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Custom Style Sheet (Design System & Custom Themes) -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- CONTAINER UTAMA AUTH -->
+    <div class="auth-wrapper py-4 py-md-0">
+        <div class="container d-flex justify-content-center">
+            <div class="auth-container row g-0">
+
+                <!-- BAGIAN KIRI: BANNER PROMOSI & BRANDING (Hanya tampil di Tablet & Desktop) -->
+                <div class="col-lg-5 auth-banner-side text-center text-lg-start">
+                    <div class="prescription-content">
+                        <!-- Brand Logo -->
+                        <a href="index.html"
+                            class="brand-logo justify-content-center justify-content-lg-start mb-4 text-white">
+                            <i class="fa-solid fa-house-chimney-medical text-white fs-3"></i>
+                            <span class="text-white">Apotek</span><span
+                                style="color: var(--color-accent-light) !important;">Samawa</span>
+                        </a>
+                        <h2 class="text-white fw-bold mb-3">Kesehatan Anda, Prioritas Kami</h2>
+                        <p class="text-white-50 mb-5">Apotek terbesar dan terlengkap di Pringsewu. Utamakan kesehatan
+                            Anda bersama kami.</p>
+
+                        <!-- Mini testimonial/keunggulan -->
+                        <div
+                            class="d-flex align-items-center gap-3 mb-3 text-start bg-white bg-opacity-10 p-3 rounded-3">
+                            <div class="fs-3 text-warning"><i class="fa-solid fa-shield-halved"></i></div>
+                            <div>
+                                <h6 class="mb-0 text-white fw-semibold">100% Produk Asli</h6>
+                                <small class="text-white-50">Jaminan keaslian obat langsung dari distributor
+                                    resmi.</small>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center gap-3 text-start bg-white bg-opacity-10 p-3 rounded-3">
+                            <div class="fs-3 text-warning"><i class="fa-solid fa-truck-fast"></i></div>
+                            <div>
+                                <h6 class="mb-0 text-white fw-semibold">Pengiriman Instan</h6>
+                                <small class="text-white-50">Obat langsung sampai ke depan pintu rumah Anda.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAGIAN KANAN: FORM LOGIN & DAFTAR -->
+                <div class="col-lg-7 auth-form-side d-flex flex-column justify-content-center">
+
+                    <!-- TAB UTAMA: LOGIN & DAFTAR -->
+                    <div class="auth-nav mb-4">
+                        <div class="auth-nav-item active" id="tab-login" onclick="switchAuthTab('login')">Masuk</div>
+                        <div class="auth-nav-item" id="tab-register" onclick="switchAuthTab('register')">Daftar Akun
+                        </div>
+                    </div>
+
+                    <!-- ========================================== -->
+                    <!-- FORM LOGIN CUSTOMER & ADMIN                -->
+                    <!-- ========================================== -->
+                    <form id="form-login-wrapper" class="auth-form-active" onsubmit="handleLogin(event)">
+                        <h4 class="fw-bold mb-1">Selamat Datang Kembali!</h4>
+                        <p class="text-muted small mb-4">Silakan masuk menggunakan email dan kata sandi Anda.</p>
+
+                        <!-- Input Email atau No HP -->
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="login-identifier">Alamat Email atau No.
+                                WhatsApp</label>
+                            <div class="position-relative">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-solid fa-user-tag"></i>
+                                </span>
+                                <input type="text" id="login-identifier" class="form-control-custom ps-5"
+                                    placeholder="Masukkan Email atau No. WhatsApp" required autocomplete="username">
+                            </div>
+                        </div>
+
+                        <!-- Input Password -->
+                        <div class="form-group-custom">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <label class="form-label-custom" for="login-password">Kata Sandi</label>
+                                <a href="javascript:void(0)" class="small text-decoration-none"
+                                    onclick="switchAuthTab('forgot')">Lupa Sandi?</a>
+                            </div>
+                            <div class="password-toggle-wrapper">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="login-password" class="form-control-custom ps-5 pe-5"
+                                    placeholder="Masukkan kata sandi Anda" required autocomplete="current-password">
+                                <i class="fa-regular fa-eye password-toggle-icon" id="toggle-login-pass"
+                                    onclick="togglePasswordVisibility('login-password', 'toggle-login-pass')"></i>
+                            </div>
+                        </div>
+
+                        <!-- Keep signed in checkbox -->
+                        <div class="mb-4 d-flex align-items-center justify-content-between">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember-me">
+                                <label class="form-check-label text-muted small" for="remember-me">
+                                    Ingat saya di perangkat ini
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Button Submit -->
+                        <button type="submit" class="btn btn-primary w-100 py-2.5 mb-3">
+                            <i class="fa-solid fa-right-to-bracket"></i> Masuk Sekarang
+                        </button>
+                    </form>
+
+                    <!-- ========================================== -->
+                    <!-- FORM LUPA KATA SANDI                       -->
+                    <!-- ========================================== -->
+                    <form id="form-forgot-wrapper" class="d-none" onsubmit="handleForgotPassword(event)">
+                        <h4 class="fw-bold mb-1">Lupa Kata Sandi?</h4>
+                        <p class="text-muted small mb-4">Masukkan email terdaftar Anda. Kami akan mengirimkan kode reset
+                            melalui WhatsApp ke nomor Anda.</p>
+
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="forgot-email">Alamat Email</label>
+                            <div class="position-relative">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </span>
+                                <input type="email" id="forgot-email" class="form-control-custom ps-5"
+                                    placeholder="nama@email.com" required>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 py-2.5 mb-3">
+                            <i class="fa-brands fa-whatsapp me-1"></i> Kirim Kode Reset
+                        </button>
+
+                        <div class="text-center">
+                            <a href="javascript:void(0)" class="small text-decoration-none"
+                                onclick="switchAuthTab('login')">Kembali ke Login</a>
+                        </div>
+                    </form>
+
+                    <!-- ========================================== -->
+                    <!-- FORM RESET KATA SANDI (VERIFIKASI)         -->
+                    <!-- ========================================== -->
+                    <form id="form-reset-wrapper" class="d-none" onsubmit="handleResetPassword(event)">
+                        <h4 class="fw-bold mb-1">Verifikasi Kode</h4>
+                        <p class="text-muted small mb-4">Masukkan 6-digit kode yang Anda terima dan buat kata sandi
+                            baru.</p>
+
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="reset-code">Kode Verifikasi (OTP)</label>
+                            <input type="text" id="reset-code" class="form-control-custom text-center fw-bold fs-4"
+                                placeholder="000000" maxlength="6" required>
+                        </div>
+
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="reset-password">Kata Sandi Baru</label>
+                            <div class="password-toggle-wrapper">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="reset-password" class="form-control-custom ps-5 pe-5"
+                                    placeholder="Minimal 8 karakter" required>
+                                <i class="fa-regular fa-eye password-toggle-icon" id="toggle-reset-pass"
+                                    onclick="togglePasswordVisibility('reset-password', 'toggle-reset-pass')"></i>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 py-2.5 mb-3">
+                            <i class="fa-solid fa-key me-1"></i> Perbarui Kata Sandi
+                        </button>
+                        <div class="text-center">
+                            <a href="javascript:void(0)" class="small text-muted text-decoration-none"
+                                onclick="switchAuthTab('forgot')">Kirim ulang kode?</a>
+                        </div>
+                    </form>
+
+                    <!-- ========================================== -->
+                    <!-- FORM REGISTER CUSTOMER & ADMIN             -->
+                    <!-- ========================================== -->
+                    <form id="form-register-wrapper" class="d-none" onsubmit="handleRegister(event)">
+                        <h4 class="fw-bold mb-1">Mulai Perjalanan Sehat Anda</h4>
+                        <p class="text-muted small mb-3">Buat akun Anda dengan mengisi detail di bawah ini.</p>
+
+                        <!-- TOGGLE PILL: CUSTOMER VS ADMIN -->
+                        <div class="toggle-pill-container">
+                            <button type="button" class="toggle-pill-btn active" id="pill-customer"
+                                onclick="switchUserRole('customer')">
+                                <i class="fa-solid fa-user-injured me-1"></i> Customer
+                            </button>
+                            <button type="button" class="toggle-pill-btn" id="pill-admin"
+                                onclick="switchUserRole('admin')">
+                                <i class="fa-solid fa-user-shield me-1"></i> Admin Apotek
+                            </button>
+                        </div>
+
+                        <!-- Input Nama Lengkap -->
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="reg-name">Nama Lengkap</label>
+                            <div class="position-relative">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-regular fa-user"></i>
+                                </span>
+                                <input type="text" id="reg-name" class="form-control-custom ps-5"
+                                    placeholder="Masukkan nama lengkap" required>
+                            </div>
+                        </div>
+
+                        <!-- Input Email -->
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="reg-email">Alamat Email</label>
+                            <div class="position-relative">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-regular fa-envelope"></i>
+                                </span>
+                                <input type="email" id="reg-email" class="form-control-custom ps-5"
+                                    placeholder="nama@email.com" required>
+                            </div>
+                        </div>
+
+                        <!-- Input WhatsApp / Telepon -->
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="reg-phone">Nomor WhatsApp</label>
+                            <div class="position-relative">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-brands fa-whatsapp fs-5"></i>
+                                </span>
+                                <input type="tel" id="reg-phone" class="form-control-custom ps-5"
+                                    placeholder="Contoh: 08123456789" required>
+                            </div>
+                        </div>
+
+                        <!-- DYNAMIC FIELD: ADMIN AUTHORIZATION CODE (Hanya tampil untuk daftar admin) -->
+                        <div class="admin-code-container" id="admin-auth-code-wrapper">
+                            <div class="form-group-custom">
+                                <label class="form-label-custom text-danger fw-semibold" for="reg-admin-code">
+                                    <i class="fa-solid fa-key me-1"></i> Kode Otorisasi Khusus Admin
+                                </label>
+                                <div class="position-relative">
+                                    <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-danger">
+                                        <i class="fa-solid fa-lock-open"></i>
+                                    </span>
+                                    <input type="text" id="reg-admin-code"
+                                        class="form-control-custom border-danger ps-5"
+                                        placeholder="Masukkan kode otorisasi internal">
+                                </div>
+                                <span class="form-text text-muted"
+                                    style="font-size: 0.75rem; display: block; margin-top: 0.35rem; line-height: 1.3;">
+                                    *Kode verifikasi otomatis dikirimkan ke nomor WhatsApp atau Email yang tertera
+                                    setelah divalidasi oleh Sistem Pusat
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- Input Password -->
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="reg-password">Kata Sandi Baru</label>
+                            <div class="password-toggle-wrapper">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="reg-password" class="form-control-custom ps-5 pe-5"
+                                    placeholder="Minimal 8 karakter" required autocomplete="new-password">
+                                <i class="fa-regular fa-eye password-toggle-icon" id="toggle-reg-pass"
+                                    onclick="togglePasswordVisibility('reg-password', 'toggle-reg-pass')"></i>
+                            </div>
+                        </div>
+
+                        <!-- Input Konfirmasi Password -->
+                        <div class="form-group-custom">
+                            <label class="form-label-custom" for="reg-password-confirm">Konfirmasi Kata Sandi</label>
+                            <div class="password-toggle-wrapper">
+                                <span class="position-absolute top-50 start-0 translate-middle-y ps-3 text-muted">
+                                    <i class="fa-solid fa-shield-check"></i>
+                                </span>
+                                <input type="password" id="reg-password-confirm" class="form-control-custom ps-5 pe-5"
+                                    placeholder="Ulangi kata sandi Anda" required autocomplete="new-password">
+                            </div>
+                        </div>
+
+                        <!-- Checkbox Syarat & Ketentuan -->
+                        <div class="mb-4">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="terms" required>
+                                <label class="form-check-label text-muted small" for="terms">
+                                    Saya menyetujui <a href="#" class="text-decoration-none">Syarat & Ketentuan</a>
+                                    serta <a href="#" class="text-decoration-none">Kebijakan Privasi</a> Apotek
+                                    Samawa.
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Button Register -->
+                        <button type="submit" class="btn btn-primary w-100 py-2.5 mb-3">
+                            <i class="fa-solid fa-user-plus"></i> Daftar Akun Baru
+                        </button>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="index.html" class="text-muted small text-decoration-none">
+                            <i class="fa-solid fa-arrow-left me-1"></i> Kembali ke Halaman Utama
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap 5 Bundle JS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Database Engine -->
+    <script src="js/db.js"></script>
+
+    <!-- Custom Auth Script -->
+    <script src="js/auth.js"></script>
+</body>
+
+</html>
