@@ -570,10 +570,6 @@ function handlePrescriptionSubmit(event) {
         return;
     }
 
-    // Simpan ke localStorage agar disinkronkan dengan admin
-    let prescList = localStorage.getItem('medikaklik_prescriptions');
-    prescList = prescList ? JSON.parse(prescList) : [];
-
     const newPrescription = {
         id: 'PRSC-' + Date.now(),
         tanggal: new Date().toLocaleString('id-ID'),
@@ -583,8 +579,7 @@ function handlePrescriptionSubmit(event) {
         status: 'Menunggu Review'
     };
 
-    prescList.push(newPrescription);
-    localStorage.setItem('medikaklik_prescriptions', JSON.stringify(prescList));
+    DB.savePrescription(newPrescription);
 
     alert(`Resep Dokter Berhasil Dikirim!\n\nFile: ${file.name}\nWhatsApp: ${phone}\n\nTim apoteker kami akan memproses resep obat dan mengirimkan total harga serta rincian pembayaran ke WhatsApp Anda dalam 10-15 menit.`);
 
