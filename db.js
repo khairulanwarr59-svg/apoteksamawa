@@ -6,11 +6,11 @@
 const DB = {
     // Nama Tabel (Keys di LocalStorage)
     TABLES: {
-        PRODUCTS: 'medikaklik_products',
-        TRANSACTIONS: 'medikaklik_history',
-        PRESCRIPTIONS: 'medikaklik_prescriptions',
-        USERS: 'medikaklik_users',
-        SESSION: 'medikaklik_session'
+        PRODUCTS: 'samawa_products',
+        TRANSACTIONS: 'samawa_history',
+        PRESCRIPTIONS: 'samawa_prescriptions',
+        USERS: 'samawa_users',
+        SESSION: 'samawa_session'
     },
 
     // Fungsi Dasar CRUD
