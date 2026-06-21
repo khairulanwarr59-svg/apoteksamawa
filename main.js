@@ -14,8 +14,8 @@ let activeCategory = '';
 function getDatabase() {
     let parsedDb = DB.getProducts();
 
-    // Sinkronisasi/Reset database ke 16 katalog produk baru jika belum sesuai
-    if (parsedDb.length !== 16) {
+    // Seed data default hanya jika database produk kosong (agar edit admin tidak tertimpa)
+    if (!parsedDb || parsedDb.length === 0) {
         const defaultDb = [
             // 1. Obat Bebas
             { kode: 'APC-001', nama: 'Paracetamol 500mg Strip 10 Tablet', kategori: 'Obat Bebas', supplier: 'Kimia Farma', stok: 150, hargaBeli: 5000, hargaJual: 8500, expDate: '2026-12-31', deskripsi: 'Meredakan nyeri ringan hingga sedang dan menurunkan demam.', image: '' },
@@ -44,6 +44,7 @@ function getDatabase() {
         DB.saveProducts(defaultDb);
         return defaultDb;
     }
+
     return parsedDb;
 }
 
